@@ -21,6 +21,10 @@ When you submit a URL, the app scrapes the page using Playwright, summarizes the
 - React + TypeScript
 - Vite
 
+**Evaluation**
+- RAGAS (RAG evaluation framework)
+- HuggingFace Datasets
+
 ## Project Structure
 
 ```
@@ -126,7 +130,39 @@ Open your browser and go to `http://localhost:5173`.
 ```json
 { "question": "What are the main topics covered?" }
 ```
+## Evaluation
 
+RAG pipeline quality was measured using [RAGAS](https://docs.ragas.io/), 
+an automated evaluation framework for RAG systems.
+
+### Dataset
+- 20 MLB team Wikipedia pages
+- 60 questions with ground truth answers (3 per team)
+- 240 total evaluation data points
+
+### Results
+
+| Metric | Score |
+|---|---|
+| Faithfulness | 0.8352 |
+| Answer Relevancy | 0.9898 |
+| Context Precision | 0.8640 |
+| Context Recall | 0.5500 |
+| **Average** | **0.8098** |
+
+### How to Run Evaluation
+```bash
+# Create and activate virtual environment
+python -m venv venv_ragas
+source venv_ragas/Scripts/activate  # Windows
+source venv_ragas/bin/activate       # Mac/Linux
+
+# Install evaluation dependencies
+pip install ragas==0.1.21 datasets
+
+# Run evaluation (server must be running)
+python eval.py
+```
 ## Notes
 
 - The free Pinecone Starter plan supports up to 2GB of storage, which is enough for hundreds of thousands of summaries.
